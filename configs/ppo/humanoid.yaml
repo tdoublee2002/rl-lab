@@ -1,0 +1,21 @@
+algorithm: ppo
+
+environment:
+  id: Humanoid-v5
+  n_envs: 4
+  vec_env: dummy
+  kwargs: {}
+
+training:
+  total_timesteps: 8192
+  seed: 42
+  device: cpu
+
+hyperparameters:
+  learning_rate: 0.0003
+  n_steps: 256
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2

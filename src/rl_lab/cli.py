@@ -1,19 +1,13 @@
 import argparse
+from pathlib import Path
 
-from rl_lab.algorithms import ALGORITHMS
+from rl_lab.config import load_config
 from rl_lab.train import train
 
 
 def train_command(args: argparse.Namespace) -> None:
-    train(
-        algorithm=args.algo,
-        env_id=args.env,
-        total_timesteps=args.total_timesteps,
-        seed=args.seed,
-        device=args.device,
-        n_envs=args.n_envs,
-        vec_env=args.vec_env,
-    )
+    config = load_config(args.config)
+    train(config)
 
 
 def main() -> None:
@@ -33,46 +27,10 @@ def main() -> None:
     )
 
     train_parser.add_argument(
-        "--algo",
-        choices=sorted(ALGORITHMS),
-        default="ppo",
-    )
-
-    train_parser.add_argument(
-        "--env",
-        default="Humanoid-v5",
-    )
-
-    train_parser.add_argument(
-        "--total-timesteps",
-        type=int,
-        default=2048,
-    )
-
-    train_parser.add_argument(
-        "--seed",
-        type=int,
-        default=42,
-    )
-
-    train_parser.add_argument(
-        "--device",
-        choices=["cpu", "cuda", "mps", "auto"],
-        default="cpu",
-    )
-
-    train_parser.add_argument(
-        "--n-envs",
-        type=int,
-        default=1,
-        help="Number of vectorized environments.",
-    )
-
-    train_parser.add_argument(
-        "--vec-env",
-        choices=["dummy", "subproc"],
-        default="dummy",
-        help="Vectorized environment backend.",
+        "--config",
+        type=Path,
+        required=True,
+        help="Path to the experiment configuration.",
     )
 
     train_parser.set_defaults(handler=train_command)

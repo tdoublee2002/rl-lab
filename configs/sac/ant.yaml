@@ -1,0 +1,21 @@
+algorithm: sac
+
+environment:
+  id: Ant-v5
+  n_envs: 1
+  vec_env: dummy
+  kwargs: {}
+
+training:
+  total_timesteps: 1024
+  seed: 42
+  device: cpu
+
+hyperparameters:
+  learning_rate: 0.0003
+  buffer_size: 10000
+  learning_starts: 100
+  batch_size: 64
+  gamma: 0.99
+  tau: 0.005
+  ent_coef: auto
