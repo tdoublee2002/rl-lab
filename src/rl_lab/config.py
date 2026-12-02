@@ -46,4 +46,34 @@ def load_config(path: str | Path) -> dict[str, Any]:
         if missing:
             raise ValueError(f"Missing fields in '{section}': {sorted(missing)}")
 
+    optional_sections = {
+        "checkpoint": ("every_timesteps",),
+        "evaluation": ("every_timesteps", "n_episodes", "seed"),
+    }
+
+    for section, fields in optional_sections.items():
+        if section not in config:
+            continue
+
+        if not isinstance(config[section], dict):
+            raise TypeError(f"'{section}' must be a mapping")
+
+        for field in fields:
+            if field not in config[section]:
+                raise ValueError(f"Missing field '{section}.{field}'")
+
+            value = config[section][field]
+
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise TypeError(f"'{section}.{field}' must be an integer")
+
+            if field != "seed" and value <= 0:
+                raise ValueError(f"'{section}.{field}' must be positive")
+
+    if "evaluation" in config:
+        deterministic = config["evaluation"].get("deterministic", True)
+
+        if not isinstance(deterministic, bool):
+            raise TypeError("'evaluation.deterministic' must be a boolean")
+
     return config
