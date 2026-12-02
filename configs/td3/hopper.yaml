@@ -21,10 +21,10 @@ hyperparameters:
   policy_delay: 2
 
 checkpoint:
-  every_timesteps: 2048
+  every_timesteps: 512
 
 evaluation:
-  every_timesteps: 2048
+  every_timesteps: 512
   n_episodes: 5
   seed: 10042
   deterministic: true
