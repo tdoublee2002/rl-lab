@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "gymnasium[mujoco]>=1.4.0",
+    "moviepy>=2.2.1",
     "pyyaml>=6.0.4",
     "stable-baselines3>=2.9.2",
     "tensorboard>=2.21.0",
