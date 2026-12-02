@@ -4,7 +4,7 @@ import gymnasium as gym
 from stable_baselines3 import PPO
 
 
-def main():
+def train() -> None:
     env = gym.make("Humanoid-v5")
 
     try:
@@ -27,7 +27,3 @@ def main():
 
     finally:
         env.close()
-
-
-if __name__ == "__main__":
-    main()
