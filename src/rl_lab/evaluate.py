@@ -39,7 +39,7 @@ def evaluate(
             "algorithm": metadata["algorithm"],
             "environment": metadata["environment"]["id"],
             "model": model_name,
-            "training_timesteps": int(model.num_timesteps),
+            "checkpoint_num_timesteps": int(model.num_timesteps),
             "n_episodes": n_episodes,
             "seed": seed,
             "device": device,
