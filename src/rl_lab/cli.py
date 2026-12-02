@@ -8,13 +8,12 @@ from rl_lab.visualize import visualize
 
 
 def train_command(args: argparse.Namespace) -> None:
-    config = load_config(args.config)
-    train(config)
+    train(load_config(args.config))
 
 
 def evaluate_command(args: argparse.Namespace) -> None:
     evaluate(
-        run_dir=args.run,
+        source_dir=args.source,
         model_name=args.model,
         n_episodes=args.episodes,
         seed=args.seed,
@@ -24,12 +23,57 @@ def evaluate_command(args: argparse.Namespace) -> None:
 
 def visualize_command(args: argparse.Namespace) -> None:
     visualize(
-        run_dir=args.run,
+        source_dir=args.source,
         model_name=args.model,
         n_episodes=args.episodes,
         seed=args.seed,
         device=args.device,
         record=args.record,
+    )
+
+
+def add_policy_arguments(
+    parser: argparse.ArgumentParser,
+    default_episodes: int,
+) -> None:
+    source = parser.add_mutually_exclusive_group(required=True)
+
+    source.add_argument(
+        "--run",
+        dest="source",
+        type=Path,
+        help="Path to a training run directory.",
+    )
+
+    source.add_argument(
+        "--pretrained",
+        dest="source",
+        type=Path,
+        help="Path to a pretrained model directory.",
+    )
+
+    parser.add_argument(
+        "--model",
+        default="model.zip",
+        help="Model path relative to the source directory.",
+    )
+
+    parser.add_argument(
+        "--episodes",
+        type=int,
+        default=default_episodes,
+    )
+
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=20042,
+    )
+
+    parser.add_argument(
+        "--device",
+        choices=["cpu", "cuda", "mps", "auto"],
+        default="cpu",
     )
 
 
@@ -44,7 +88,6 @@ def main() -> None:
         required=True,
     )
 
-    # Training
     train_parser = subparsers.add_parser(
         "train",
         help="Train a reinforcement learning agent.",
@@ -54,91 +97,30 @@ def main() -> None:
         "--config",
         type=Path,
         required=True,
-        help="Path to the experiment configuration.",
     )
 
     train_parser.set_defaults(handler=train_command)
 
-    # Evaluation
     evaluate_parser = subparsers.add_parser(
         "evaluate",
         help="Evaluate a trained reinforcement learning agent.",
     )
 
-    evaluate_parser.add_argument(
-        "--run",
-        type=Path,
-        required=True,
-        help="Path to the experiment run directory.",
-    )
-
-    evaluate_parser.add_argument(
-        "--model",
-        default="model.zip",
-        help="Model path relative to the run directory.",
-    )
-
-    evaluate_parser.add_argument(
-        "--episodes",
-        type=int,
-        default=10,
-        help="Number of evaluation episodes.",
-    )
-
-    evaluate_parser.add_argument(
-        "--seed",
-        type=int,
-        default=20042,
-        help="Evaluation random seed.",
-    )
-
-    evaluate_parser.add_argument(
-        "--device",
-        choices=["cpu", "cuda", "mps", "auto"],
-        default="cpu",
-        help="Device used for inference.",
+    add_policy_arguments(
+        evaluate_parser,
+        default_episodes=10,
     )
 
     evaluate_parser.set_defaults(handler=evaluate_command)
 
-    # Visualization
     visualize_parser = subparsers.add_parser(
         "visualize",
         help="Visualize or record a trained agent.",
     )
 
-    visualize_parser.add_argument(
-        "--run",
-        type=Path,
-        required=True,
-        help="Path to the experiment run directory.",
-    )
-
-    visualize_parser.add_argument(
-        "--model",
-        default="model.zip",
-        help="Model path relative to the run directory.",
-    )
-
-    visualize_parser.add_argument(
-        "--episodes",
-        type=int,
-        default=1,
-        help="Number of episodes to visualize.",
-    )
-
-    visualize_parser.add_argument(
-        "--seed",
-        type=int,
-        default=20042,
-        help="Visualization random seed.",
-    )
-
-    visualize_parser.add_argument(
-        "--device",
-        choices=["cpu", "cuda", "mps", "auto"],
-        default="cpu",
-        help="Device used for inference.",
+    add_policy_arguments(
+        visualize_parser,
+        default_episodes=1,
     )
 
     visualize_parser.add_argument(
