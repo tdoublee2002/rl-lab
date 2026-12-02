@@ -1,6 +1,17 @@
 import argparse
 
+from rl_lab.algorithms import ALGORITHMS
 from rl_lab.train import train
+
+
+def train_command(args: argparse.Namespace) -> None:
+    train(
+        algorithm=args.algo,
+        env_id=args.env,
+        total_timesteps=args.total_timesteps,
+        seed=args.seed,
+        device=args.device,
+    )
 
 
 def main() -> None:
@@ -19,7 +30,36 @@ def main() -> None:
         help="Train a reinforcement learning agent.",
     )
 
-    train_parser.set_defaults(handler=train)
+    train_parser.add_argument(
+        "--algo",
+        choices=sorted(ALGORITHMS),
+        default="ppo",
+    )
+
+    train_parser.add_argument(
+        "--env",
+        default="Humanoid-v5",
+    )
+
+    train_parser.add_argument(
+        "--total-timesteps",
+        type=int,
+        default=2048,
+    )
+
+    train_parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+    )
+
+    train_parser.add_argument(
+        "--device",
+        choices=["cpu", "cuda", "mps", "auto"],
+        default="cpu",
+    )
+
+    train_parser.set_defaults(handler=train_command)
 
     args = parser.parse_args()
-    args.handler()
+    args.handler(args)
