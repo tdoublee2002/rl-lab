@@ -76,14 +76,19 @@ def load_policy(
             },
         }
 
+    env_kwargs = {
+        **environment.get("kwargs", {}),
+        "render_mode": render_mode,
+    }
+
+    if render_mode is not None:
+        env_kwargs.update(metadata.get("rendering", {}))
+
     env = make_vec_env(
         environment["id"],
         n_envs=1,
         seed=seed,
-        env_kwargs={
-            **environment.get("kwargs", {}),
-            "render_mode": render_mode,
-        },
+        env_kwargs=env_kwargs,
         **wrapper_kwargs,
     )
 
