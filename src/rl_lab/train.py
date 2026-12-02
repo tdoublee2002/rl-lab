@@ -1,8 +1,7 @@
 from pathlib import Path
 
-import gymnasium as gym
-
 from rl_lab.algorithms import create_model
+from rl_lab.environments import create_env
 
 
 def train(
@@ -11,8 +10,16 @@ def train(
     total_timesteps: int = 2048,
     seed: int = 42,
     device: str = "cpu",
+    n_envs: int = 1,
+    vec_env: str = "dummy",
 ) -> None:
-    env = gym.make(env_id)
+    env = create_env(
+        env_id=env_id,
+        n_envs=n_envs,
+        seed=seed,
+        vec_env=vec_env,
+        env_kwargs={"render_mode": None},
+    )
 
     try:
         hyperparameters = {

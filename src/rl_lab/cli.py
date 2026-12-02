@@ -11,6 +11,8 @@ def train_command(args: argparse.Namespace) -> None:
         total_timesteps=args.total_timesteps,
         seed=args.seed,
         device=args.device,
+        n_envs=args.n_envs,
+        vec_env=args.vec_env,
     )
 
 
@@ -57,6 +59,20 @@ def main() -> None:
         "--device",
         choices=["cpu", "cuda", "mps", "auto"],
         default="cpu",
+    )
+
+    train_parser.add_argument(
+        "--n-envs",
+        type=int,
+        default=1,
+        help="Number of vectorized environments.",
+    )
+
+    train_parser.add_argument(
+        "--vec-env",
+        choices=["dummy", "subproc"],
+        default="dummy",
+        help="Vectorized environment backend.",
     )
 
     train_parser.set_defaults(handler=train_command)
