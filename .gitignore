@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Experiments
+runs/
+logs/
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.zip
+
+# Environment variables
+.env
+.env.*
+
+# macOS
+.DS_Store

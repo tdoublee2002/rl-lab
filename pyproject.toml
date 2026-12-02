@@ -1,0 +1,28 @@
+[project]
+name = "rl-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "tdoublee2002", email = "tdoublee2002@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "gymnasium[mujoco]>=1.4.0",
+    "pyyaml>=6.0.4",
+    "stable-baselines3>=2.9.2",
+    "tensorboard>=2.21.0",
+]
+
+[project.scripts]
+rl-lab = "rl_lab:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
